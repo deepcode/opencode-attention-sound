@@ -1,6 +1,6 @@
 # OpenChamber / OpenCode attention sound
 
-A small Windows-only setup that plays a short two-tone notification when an OpenCode/OpenChamber session needs your attention, but only when the OpenChamber window is not focused.
+A small Windows-only setup that plays a short two-tone notification when an OpenCode/OpenChamber session needs your attention, but only when the app window is not focused.
 
 ## What it does
 
@@ -8,7 +8,7 @@ A small Windows-only setup that plays a short two-tone notification when an Open
   - `session.execution.succeeded` (task finished)
   - `form.created` (a question/form is shown)
   - `permission.asked` (permission prompt)
-- Skips the sound when the foreground app is `OpenChamber`.
+- Skips the sound when the foreground app matches one of the configured focus process names (by default `OpenChamber` or `OpenCode`).
 - Logs diagnostics to `%TEMP%`:
   - `opencode-attention-events.log` (plugin events)
   - `opencode-attention-sounds.log` (foreground check / played or skipped)
@@ -58,19 +58,19 @@ attention-sound-plugin/
 
 ## Test
 
-1. Forced sound test (should always play, even if OpenChamber is focused):
+1. Forced sound test (should always play, even if the app window is focused):
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\opencode\notify-notice.ps1" -Kind notice -Force
    ```
 
-2. Focus test (should NOT play while OpenChamber is focused):
+2. Focus test (should NOT play while the app window is focused):
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.config\opencode\notify-notice.ps1" -Kind notice
    ```
 
-3. Real test: switch to another window, run a task in OpenChamber, and wait for it to finish. You should hear the notice.
+3. Real test: switch to another window, run a task in OpenChamber/OpenCode, and wait for it to finish. You should hear the notice.
 
 ## Notes / troubleshooting
 
