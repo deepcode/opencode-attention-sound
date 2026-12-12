@@ -1,0 +1,9 @@
+﻿# Logs (runtime)
+opencode-attention-events.log
+opencode-attention-sounds.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
