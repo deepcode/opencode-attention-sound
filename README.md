@@ -52,7 +52,7 @@ attention-sound-plugin/
 
    - `%USERPROFILE%\.config\opencode\AGENTS.md`
 
-   This is needed for the `openchamber_render` + `awaitAnswer` case, because that UI does not emit a `form.created` event. The snippet tells the agent to run the sound command manually before such a call.
+   This is only needed for the OpenChamber-specific `openchamber_render` + `awaitAnswer` case, because that UI does not emit a `form.created` event. The snippet tells the agent to run the sound command manually before such a call. In OpenCode, and in regular OpenChamber prompts/permissions, notifications are already handled automatically by the plugin.
 
 3. Restart OpenChamber/OpenCode (or reload it) so the plugin is picked up.
 
